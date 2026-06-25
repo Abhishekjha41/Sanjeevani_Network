@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+**/node_modules/
+
+# python
+ai/.venv/
+__pycache__/
+*.pyc
+
+# build output
+client/dist/
+
+# logs
+*.log
+*.out.log
+*.err.log
+
+# env
+.env
+.env.local
+
+# editor / os
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

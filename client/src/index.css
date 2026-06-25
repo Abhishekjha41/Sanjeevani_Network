@@ -1,0 +1,89 @@
+@import 'leaflet/dist/leaflet.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(47, 182, 126, 0.16), transparent 60%),
+    radial-gradient(1000px 500px at 110% 10%, rgba(12, 124, 83, 0.18), transparent 55%),
+    #06120e;
+  color: #e8f3ee;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .glass {
+    @apply rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl;
+  }
+  .card {
+    @apply glass p-5 shadow-[0_10px_30px_-15px_rgba(0,0,0,0.6)];
+  }
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-gradient-to-br from-sanjeevani-400 to-sanjeevani-600 text-white shadow-glow hover:from-sanjeevani-300 hover:to-sanjeevani-500;
+  }
+  .btn-ghost {
+    @apply btn border border-white/10 bg-white/[0.03] text-sanjeevani-100 hover:bg-white/[0.07];
+  }
+  .nav-item {
+    @apply flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-emerald-50/70 transition-colors hover:bg-white/[0.06] hover:text-white;
+  }
+  .nav-item-active {
+    @apply bg-gradient-to-r from-sanjeevani-500/30 to-transparent text-white;
+  }
+  .input {
+    @apply w-full rounded-xl border border-white/10 bg-black/20 px-3.5 py-2.5 text-sm text-white placeholder-white/30 outline-none focus:border-sanjeevani-400/60;
+  }
+}
+
+/* Leaflet dark tweaks */
+.leaflet-container {
+  background: #08140f;
+  border-radius: 1rem;
+  font-family: inherit;
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #0d2018;
+  color: #e8f3ee;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.leaflet-control-attribution {
+  background: rgba(0, 0, 0, 0.4) !important;
+  color: #6b8c7e !important;
+}
+.leaflet-bar a {
+  background: #0d2018 !important;
+  color: #cdf2e0 !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(47, 182, 126, 0.35);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
